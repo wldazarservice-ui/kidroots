@@ -76,6 +76,13 @@ const TXT = {
     story_q: '« Papa, c’est où le Mali ? »',
     story_text: "Un soir, mon fils m'a posé cette question. J'ai cherché une app qui raconte aux enfants l'histoire des pays, avec leurs héros, leurs dates et leurs cultures, et pas seulement celle de l'Europe. Je ne l'ai pas trouvée. Alors je l'ai créée.",
     story_sign: 'Walid, papa et créateur de Mokalibo',
+    team_kicker: 'L’équipe',
+    team_title: 'Les visages derrière Mokalibo',
+    team: [
+      ['👨🏾‍💻', 'Walid Azar', 'Fondateur', 'Il a créé l’application et continue de la faire grandir : nouveaux pays, nouvelles histoires, nouveaux jeux.'],
+      ['👩🏾‍💼', 'Rokiatou Traoré', 'Directrice promotrice', 'Elle fait connaître Mokalibo auprès des familles, des écoles et des associations.'],
+      ['👩🏽‍💼', 'Melissa Azar', 'Directrice promotrice', 'Elle fait connaître Mokalibo auprès des familles, des écoles et des associations.'],
+    ],
     mission_slogan: 'Apprendre le monde, protéger les enfants.',
     mission_text: '5 % de chaque abonnement sont reversés à des associations de protection de l’enfance, chaque trimestre. Le reste fait vivre et grandir l’application : serveurs, nouvelles histoires, nouveaux pays.',
     mission_kicker: 'Notre engagement',
@@ -153,6 +160,13 @@ const TXT = {
     story_q: '“Dad, where is Mali?”',
     story_text: 'One evening my son asked me this question. I looked for an app that tells children the history of countries, with their heroes, dates and cultures, and not only Europe’s. I couldn’t find one. So I built it.',
     story_sign: 'Walid, dad and creator of Mokalibo',
+    team_kicker: 'The team',
+    team_title: 'The faces behind Mokalibo',
+    team: [
+      ['👨🏾‍💻', 'Walid Azar', 'Founder', 'He built the app and keeps it growing: new countries, new stories, new games.'],
+      ['👩🏾‍💼', 'Rokiatou Traoré', 'Promotion Director', 'She brings Mokalibo to families, schools and associations.'],
+      ['👩🏽‍💼', 'Melissa Azar', 'Promotion Director', 'She brings Mokalibo to families, schools and associations.'],
+    ],
     mission_slogan: 'Learn the world, protect children.',
     mission_text: '5% of every subscription goes to child protection charities, every quarter. The rest keeps the app running and growing: servers, new stories, new countries.',
     mission_kicker: 'Our commitment',
@@ -230,6 +244,13 @@ const TXT = {
     story_q: '„Papa, wo ist Mali?“',
     story_text: 'Eines Abends stellte mir mein Sohn diese Frage. Ich suchte eine App, die Kindern die Geschichte der Länder erzählt, mit ihren Helden, Daten und Kulturen, und nicht nur die Europas. Ich fand keine. Also habe ich sie selbst gebaut.',
     story_sign: 'Walid, Papa und Gründer von Mokalibo',
+    team_kicker: 'Das Team',
+    team_title: 'Die Gesichter hinter Mokalibo',
+    team: [
+      ['👨🏾‍💻', 'Walid Azar', 'Gründer', 'Er hat die App gebaut und lässt sie weiter wachsen: neue Länder, neue Geschichten, neue Spiele.'],
+      ['👩🏾‍💼', 'Rokiatou Traoré', 'Leiterin Promotion', 'Sie macht Mokalibo bei Familien, Schulen und Vereinen bekannt.'],
+      ['👩🏽‍💼', 'Melissa Azar', 'Leiterin Promotion', 'Sie macht Mokalibo bei Familien, Schulen und Vereinen bekannt.'],
+    ],
     mission_slogan: 'Die Welt entdecken, Kinder schützen.',
     mission_text: '5 % jedes Abos spenden wir an Kinderschutz-Organisationen, jedes Quartal. Der Rest finanziert Betrieb und Weiterentwicklung der App: Server, neue Geschichten, neue Länder.',
     mission_kicker: 'Unser Versprechen',
@@ -307,6 +328,13 @@ const TXT = {
     story_q: '«Pai, onde fica o Mali?»',
     story_text: 'Uma noite, o meu filho fez-me esta pergunta. Procurei uma app que contasse às crianças a história dos países, com os seus heróis, datas e culturas, e não só a da Europa. Não encontrei. Então criei-a.',
     story_sign: 'Walid, pai e criador do Mokalibo',
+    team_kicker: 'A equipa',
+    team_title: 'Os rostos por trás do Mokalibo',
+    team: [
+      ['👨🏾‍💻', 'Walid Azar', 'Fundador', 'Criou a aplicação e continua a fazê-la crescer: novos países, novas histórias, novos jogos.'],
+      ['👩🏾‍💼', 'Rokiatou Traoré', 'Diretora de promoção', 'Dá a conhecer o Mokalibo às famílias, escolas e associações.'],
+      ['👩🏽‍💼', 'Melissa Azar', 'Diretora de promoção', 'Dá a conhecer o Mokalibo às famílias, escolas e associações.'],
+    ],
     mission_slogan: 'Aprender o mundo, proteger as crianças.',
     mission_text: '5 % de cada assinatura vão para associações de proteção da infância, todos os trimestres. O resto mantém a app viva e a crescer: servidores, novas histórias, novos países.',
     mission_kicker: 'O nosso compromisso',
@@ -384,6 +412,13 @@ const TXT = {
     story_q: '«بابا، أين تقع مالي؟»',
     story_text: 'في إحدى الأمسيات سألني ابني هذا السؤال. بحثت عن تطبيق يحكي للأطفال تاريخ الدول، بأبطالها وتواريخها وثقافاتها، وليس تاريخ أوروبا فقط. لم أجده، فصنعته بنفسي.',
     story_sign: 'وليد، أب ومؤسس Mokalibo',
+    team_kicker: 'الفريق',
+    team_title: 'الوجوه وراء Mokalibo',
+    team: [
+      ['👨🏾‍💻', 'وليد عازار', 'المؤسس', 'أنشأ التطبيق ويواصل تطويره: بلدان جديدة، قصص جديدة، ألعاب جديدة.'],
+      ['👩🏾‍💼', 'رقية تراوري', 'مديرة الترويج', 'تعرّف العائلات والمدارس والجمعيات على Mokalibo.'],
+      ['👩🏽‍💼', 'ميليسا عازار', 'مديرة الترويج', 'تعرّف العائلات والمدارس والجمعيات على Mokalibo.'],
+    ],
     mission_slogan: 'نتعلّم العالم، ونحمي الأطفال.',
     mission_text: '5 % من كل اشتراك تُمنح لجمعيات حماية الطفولة كل ثلاثة أشهر. والباقي يُبقي التطبيق حيًّا وينمّيه: الخوادم، وقصص جديدة، ودول جديدة.',
     mission_kicker: 'التزامنا',
@@ -703,6 +738,24 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
               <div style={{ fontSize: 30, width: 52, height: 52, borderRadius: '50%', background: '#FFF3E0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>👨🏾‍👦🏾</div>
               <div style={{ fontWeight: 900, color: '#546E7A' }}>{T.story_sign}</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── L'equipe ── */}
+      <section style={{ padding: '0 16px 56px' }}>
+        <div className="lp-wrap" style={{ maxWidth: 900 }}>
+          <div className="reveal" style={{ textAlign: 'center', fontSize: 13, fontWeight: 900, color: '#FF6F00', letterSpacing: 1, textTransform: 'uppercase' }}>{T.team_kicker}</div>
+          <h2 className="reveal" style={{ ...h2, marginTop: 4 }}>{T.team_title}</h2>
+          <div className="lp-grid3 reveal-stagger">
+            {T.team.map(([avatar, name, role, text], i) => (
+              <div key={name} style={{ background: 'white', borderRadius: 28, padding: '24px 20px', textAlign: 'center', boxShadow: '0 10px 28px rgba(26,42,79,0.07)' }}>
+                <div style={{ fontSize: 44, width: 84, height: 84, margin: '0 auto', borderRadius: '50%', background: ['#FFF3E0', '#E8F8EA', '#E1EEFF'][i % 3], display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{avatar}</div>
+                <div style={{ fontFamily: FONT_TITLE, fontSize: 22, fontWeight: 700, color: INK, marginTop: 12 }}>{name}</div>
+                <div style={{ display: 'inline-block', marginTop: 6, background: '#FFF3E0', color: '#E65100', borderRadius: 999, padding: '4px 12px', fontSize: 13, fontWeight: 900 }}>{role}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: '#607D8B', lineHeight: 1.55, marginTop: 10 }}>{text}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
