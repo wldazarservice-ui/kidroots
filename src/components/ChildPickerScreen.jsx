@@ -14,6 +14,8 @@ import { LEVELS, LEVEL_KEYS, defaultLevelForAge, levelTotals } from '../levels'
 import { LIMITS } from '../limits'
 import { openSupport } from '../support'
 import NotificationCenter from './NotificationCenter'
+import Snow from './Snow'
+import { isXmas } from '../season'
 import LangPicker from './LangPicker'
 import { L as tr } from '../i18nParents'
 
@@ -77,7 +79,7 @@ export default function ChildPickerScreen({ changeLang, user, kids, onPick, onCr
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
         <div>
           <div style={{ fontFamily: 'Fredoka, Nunito, sans-serif', fontWeight: 700, fontSize: 26, lineHeight: 1 }}>
-            <span style={{ color: '#FF6F00' }}>Moka</span><span style={{ color: '#1E88E5' }}>libo</span>
+            <span className="xmas-hat" style={{ color: '#FF6F00' }}>Moka</span><span style={{ color: '#1E88E5' }}>libo</span>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -90,6 +92,14 @@ export default function ChildPickerScreen({ changeLang, user, kids, onPick, onCr
         </div>
       </div>
 
+      <Snow count={12} />
+      {isXmas() && (
+        <button type="button" className="xmas-banner btn-kid soft" onClick={openGift} style={{ borderRadius: 18, marginBottom: 16, position: 'relative', zIndex: 2, boxShadow: '0 6px 16px rgba(183,28,28,0.25)' }}>
+          <span style={{ fontSize: 22 }}>🎄</span>
+          <span>{tr('Idée cadeau de Noël : offre 1 an de Mokalibo à une autre famille')}</span>
+          <span>→</span>
+        </button>
+      )}
       <div style={{ textAlign: 'center', marginBottom: 18 }}>
         <div className="picker-hero" style={{ display: 'flex', justifyContent: 'center', gap: 4, fontSize: 46, marginBottom: 6 }}>
           {['👧🏽', '🧒🏻', '👦🏿'].map((e, i) => (

@@ -7,6 +7,8 @@ import LangPicker from './LangPicker'
 import LegalFooter from './LegalFooter'
 import SchoolsPage from './SchoolsPage'
 import { openGift, pendingGift } from './Gift'
+import Snow from './Snow'
+import { isXmas } from '../season'
 
 // Page « À venir » : ce qui marche aujourd'hui et ce sur quoi on travaille, dit en toute transparence
 const SOON_TXT = {
@@ -549,6 +551,15 @@ function PhoneMockup({ T, lang }) {
 
 
 // Menu de la page de presentation : une page par sujet (adresse #pricing etc., le bouton retour marche)
+// Bandeau de Noel (15/11 -> 6/1) : mene a la page « Offrir »
+const XMAS_BANNER = {
+  fr: 'Idée cadeau de Noël : offrez 1 an de Mokalibo · 14,99 €',
+  en: 'Christmas gift idea: give 1 year of Mokalibo · €14.99',
+  de: 'Weihnachtsgeschenk-Idee: 1 Jahr Mokalibo verschenken · 14,99 €',
+  pt: 'Ideia de presente de Natal: ofereça 1 ano de Mokalibo · 14,99 €',
+  ar: 'فكرة هدية لعيد الميلاد: أهدِ سنة من Mokalibo · 14,99 €',
+  bm: 'Idée cadeau de Noël : offrez 1 an de Mokalibo · 14,99 €',
+}
 const PAGES = ['home', 'discover', 'countries', 'pricing', 'offrir', 'ecoles', 'faq', 'avenir']
 const NAV = {
   fr: { home: 'Accueil', discover: 'Découvrir', countries: 'Les pays', pricing: 'Tarifs', offrir: '🎁 Offrir', ecoles: 'Écoles', faq: 'FAQ', avenir: '🚀 À venir', menu: 'Menu', next: { home: 'Découvrir l’app →', discover: 'Voir les pays →', countries: 'Voir les tarifs →', pricing: '🎁 Offrir Mokalibo →', offrir: 'Enseignants et écoles →', ecoles: 'Questions fréquentes →' , faq: '🚀 Ce qui arrive bientôt →' }, all_countries: 'Tous les pays', dons: 'Voir le bilan de nos dons' },
@@ -653,7 +664,7 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
       <header className="lp-topbar">
         <div className="lp-wrap" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <button onClick={() => go('home')} aria-label={NV.home} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 26, lineHeight: 1 }}>
-            <span style={{ color: '#FF6F00' }}>Moka</span><span style={{ color: '#1E88E5' }}>libo</span>
+            <span className="xmas-hat" style={{ color: '#FF6F00' }}>Moka</span><span style={{ color: '#1E88E5' }}>libo</span>
           </button>
           <nav className="lp-menu-desktop" aria-label={NV.menu}>
             {PAGES.map((p) => (
@@ -683,6 +694,12 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
           {t(lang, 'gift_banner')} →
         </button>
       )}
+      {isXmas() && !pendingGift() && !referralCode() && !fromSocial() && page !== 'offrir' && (
+        <button className="xmas-banner" onClick={() => go('offrir')}>
+          🎄 {(XMAS_BANNER[lang] || XMAS_BANNER.en)} →
+        </button>
+      )}
+      {page === 'home' && <Snow count={14} />}
       {!referralCode() && !pendingGift() && fromSocial() && (
         <button onClick={tryNow} style={{ display: 'block', width: '100%', border: 'none', cursor: 'pointer', background: 'linear-gradient(90deg,#8E24AA,#E91E63,#FF9800)', color: 'white', textAlign: 'center', fontWeight: 900, fontSize: 15, padding: '11px 14px', fontFamily: 'inherit' }}>
           {T.social} →

@@ -610,3 +610,42 @@ body {
 .mem-card.is-ok[style*="--pc"] .mem-front { border-color: var(--pc); background: #fff; }
 .mem-card.is-ok[style*="--pc"] .mem-check { background: #fff; border: 2px solid var(--pc); font-size: 15px; }
 .mem-player.on .mem-player-pts { animation: memPop .5s ease; }
+
+/* ── Noël (classe .xmas sur <html>, du 15/11 au 6/1, voir src/season.js) ── */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.snow span { position: absolute; top: -30px; color: #fff; text-shadow: 0 0 2px #4F86C6, 0 0 7px rgba(79,134,198,0.9); animation-name: snowFall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes snowFall {
+  0% { transform: translate(0, -30px) rotate(0deg); }
+  50% { transform: translate(var(--drift, 0px), 50vh) rotate(180deg); }
+  100% { transform: translate(0, 105vh) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+.xmas .home-sky {
+  background:
+    radial-gradient(circle at 85% 8%, rgba(255,255,255,0.9) 0, rgba(255,255,255,0) 30%),
+    linear-gradient(180deg, #CFE6FF 0%, #EAF4FF 40%, #FFF4EE 100%);
+}
+/* Bonnet de Père Noël posé sur le « M » du logo */
+.xmas .xmas-hat { position: relative; display: inline-block; }
+.xmas .xmas-hat::before {
+  content: ''; position: absolute; left: -0.34em; top: -0.5em; width: 1.05em; height: 0.86em; pointer-events: none;
+  transform: rotate(-24deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M5 21C8 9 17 2 28 5c-3 4-4 9-4 16z' fill='%23D32F2F'/%3E%3Cpath d='M18 6c3-1 6-1 10-1c-2 3-3 6-3.5 10z' fill='%23B71C1C' opacity='.5'/%3E%3Crect x='2' y='19' width='25' height='7' rx='3.5' fill='%23fff' stroke='%23E0E0E0'/%3E%3Ccircle cx='29' cy='5.5' r='4' fill='%23fff' stroke='%23E0E0E0'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* Raccourcis de l'accueil : rouge, vert, rouge */
+.xmas .home-shortcuts button:nth-child(odd) { background: linear-gradient(150deg, #EF5350, #C62828) !important; box-shadow: 0 6px 0 #8E1B1B66, 0 10px 20px #C6282840 !important; }
+.xmas .home-shortcuts button:nth-child(even) { background: linear-gradient(150deg, #43A047, #1B5E20) !important; box-shadow: 0 6px 0 #1B5E2066, 0 10px 20px #1B5E2040 !important; }
+/* Barre du bas : guirlande rouge / blanc / vert et onglet actif rouge */
+@media (max-width: 959px) {
+  .xmas .bottom-nav::before {
+    content: ''; position: absolute; top: -3px; left: 24px; right: 24px; height: 5px; border-radius: 5px;
+    background: repeating-linear-gradient(90deg, #D32F2F 0 16px, #fff 16px 24px, #2E7D32 24px 40px, #fff 40px 48px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .xmas .bottom-nav button.on { background: #FFEBEE; color: #C62828; }
+}
+.xmas-banner {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: none; cursor: pointer; font-family: inherit;
+  background: linear-gradient(90deg, #B71C1C, #D32F2F 40%, #2E7D32); color: white; font-weight: 900; font-size: 15px; padding: 11px 14px; text-align: center;
+}

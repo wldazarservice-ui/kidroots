@@ -5,6 +5,8 @@ import { passportStats, BADGES, earnedBadges } from '../explore'
 import { countryName } from '../names'
 import { TText } from '../useTranslated'
 import ExploreHeader from './ExploreHeader'
+import { WinterStamp } from './StampToast'
+import { winterKey, winterKeys } from '../season'
 
 const INK = '#1A2A4F'
 
@@ -54,6 +56,30 @@ export default function PassportScreen({ lang, progress, nav, activeChild }) {
           </div>
           <div style={{ fontSize: 34 }}>🌍</div>
         </div>
+
+        {/* Tampons de saison : ceux gagnes + celui de la saison en cours (grise tant qu'il n'est pas gagne) */}
+        {(() => {
+          const won = winterKeys(activeChild?.seasonal)
+          const cur = winterKey()
+          const list = cur && !won.includes(cur) ? [...won, cur] : won
+          if (!list.length) return null
+          return (
+            <div style={{ marginBottom: 22 }}>
+              <div style={{ fontFamily: 'Fredoka, Nunito, sans-serif', fontSize: 20, fontWeight: 700, color: INK, marginBottom: 10 }}>❄️ {t(lang, 'winter_title')}</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+                {list.map((k) => {
+                  const ok = won.includes(k)
+                  return (
+                    <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'white', borderRadius: 22, padding: '10px 16px 10px 10px', boxShadow: '0 6px 18px rgba(26,42,79,0.08)', border: ok ? '2px solid #FFCDD2' : '2px dashed #E3EAF2' }}>
+                      <WinterStamp wkey={k} lang={lang} size={84} faded={!ok} />
+                      <div style={{ fontSize: 13, fontWeight: 800, color: ok ? '#2E7D32' : '#607D8B', maxWidth: 170, lineHeight: 1.35 }}>{ok ? '✓ ' + t(lang, 'badge_won') : t(lang, 'winter_hint')}</div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })()}
 
         {/* Badges */}
         <div style={{ fontFamily: 'Fredoka, Nunito, sans-serif', fontSize: 20, fontWeight: 700, color: INK, marginBottom: 10 }}>🏅 {t(lang, 'pp_badges')} · {earned.length}/{BADGES.length}</div>

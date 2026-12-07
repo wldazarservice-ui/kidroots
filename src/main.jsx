@@ -18,8 +18,10 @@ import './index.css'
 import './pwaInstall' // capture tot de l'evenement d'installation
 import ErrorBoundary from './components/ErrorBoundary'
 import { installErrorReporting } from './errorReport'
+import { applySeason } from './season'
 
 installErrorReporting()
+applySeason() // couleurs de Noel du 15/11 au 6/1
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

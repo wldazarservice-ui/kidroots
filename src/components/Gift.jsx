@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getLang } from '../i18n'
 import { auth } from '../firebase'
 import { GIFT_PRICE, startGiftCheckout, giftStatus } from '../premium'
+import { isXmas } from '../season'
 
 const INK = '#1A2A4F'
 const TXT = {
@@ -14,6 +15,7 @@ const TXT = {
     how: 'Pour l’activer : aller sur mokalibo.com, créer un compte parent gratuit, puis entrer le code (ou ouvrir directement le lien de la carte).',
     print: '🖨️ Imprimer la carte', share: '📤 Envoyer la carte', copy: '📋 Copier le code', copied: '✅ Copié !', close: 'Fermer', pending: 'Paiement en cours de confirmation…',
     card_title: 'Une année de voyages autour du monde !', card_for: 'Pour', card_from: 'De la part de', card_steps: '1. Ouvre mokalibo.com/?cadeau=CODE  2. Crée ton compte parent (gratuit)  3. C’est parti pour 1 an d’aventures !',
+    card_list: ['Scanne le QR code (ou ouvre mokalibo.com/?cadeau=CODE)', 'Crée ton compte parent, c’est gratuit', 'C’est parti pour 1 an d’aventures !'], card_scan: 'Scanne-moi !', card_xmas: 'Joyeux Noël !', qr_path: '/', card_slogan: 'Apprendre le monde, protéger les enfants',
     share_text: (c, to) => `🎁 ${to ? to + ', voici' : 'Voici'} ton cadeau : 1 an de Mokalibo, l’histoire des 195 pays racontée aux enfants ! Active-le ici : https://mokalibo.com/?cadeau=${c} (code ${c})`,
   },
   en: {
@@ -25,6 +27,7 @@ const TXT = {
     how: 'To activate it: go to mokalibo.com, create a free parent account, then enter the code (or open the card’s link directly).',
     print: '🖨️ Print the card', share: '📤 Send the card', copy: '📋 Copy the code', copied: '✅ Copied!', close: 'Close', pending: 'Confirming payment…',
     card_title: 'A year of journeys around the world!', card_for: 'For', card_from: 'From', card_steps: '1. Open mokalibo.com/?cadeau=CODE  2. Create a free parent account  3. Enjoy 1 year of adventures!',
+    card_list: ['Scan the QR code (or open mokalibo.com/en/?cadeau=CODE)', 'Create a free parent account', 'Enjoy 1 year of adventures!'], card_scan: 'Scan me!', card_xmas: 'Merry Christmas!', qr_path: '/en/', card_slogan: 'Learn the world, protect children',
     share_text: (c, to) => `🎁 ${to ? to + ', here is' : 'Here is'} your gift: 1 year of Mokalibo, the history of 195 countries told to children! Activate it here: https://mokalibo.com/en/?cadeau=${c} (code ${c})`,
   },
   de: {
@@ -36,6 +39,7 @@ const TXT = {
     how: 'Zum Aktivieren: mokalibo.com öffnen, ein kostenloses Elternkonto anlegen und den Code eingeben (oder direkt den Link der Karte öffnen).',
     print: '🖨️ Karte drucken', share: '📤 Karte senden', copy: '📋 Code kopieren', copied: '✅ Kopiert!', close: 'Schließen', pending: 'Zahlung wird bestätigt…',
     card_title: 'Ein Jahr Reisen um die Welt!', card_for: 'Für', card_from: 'Von', card_steps: '1. mokalibo.com/?cadeau=CODE öffnen  2. Kostenloses Elternkonto anlegen  3. 1 Jahr Abenteuer!',
+    card_list: ['QR-Code scannen (oder mokalibo.com/de/?cadeau=CODE öffnen)', 'Kostenloses Elternkonto anlegen', 'Los geht’s: 1 Jahr Abenteuer!'], card_scan: 'Scan mich!', card_xmas: 'Frohe Weihnachten!', qr_path: '/de/', card_slogan: 'Die Welt entdecken, Kinder schützen',
     share_text: (c, to) => `🎁 ${to ? to + ', hier ist' : 'Hier ist'} dein Geschenk: 1 Jahr Mokalibo, die Geschichte aller 195 Länder für Kinder! Hier aktivieren: https://mokalibo.com/de/?cadeau=${c} (Code ${c})`,
   },
 }
@@ -56,22 +60,52 @@ export const clearPendingGift = () => { try { localStorage.removeItem(PENDING) }
 capturePendingGift()
 const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 
-// Carte a imprimer (nouvelle fenetre)
-function printCard(T, g) {
-  const w = window.open('', '_blank')
+// Carte a imprimer (nouvelle fenetre) : QR code vers le lien d'activation, decor de Noel du 15/11 au 6/1
+function qrSvg(QR, text) {
+  const q = QR.create(text, { errorCorrectionLevel: 'M' })
+  const n = q.modules.size, m = 2
+  let path = ''
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.modules.get(x, y)) path += `M${x + m} ${y + m}h1v1h-1z`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${path}" fill="#1A2A4F"/></svg>`
+}
+async function printCard(T, g) {
+  const w = window.open('', '_blank') // ouvert tout de suite (sinon bloque comme popup)
   if (!w) return
+  const url = `https://mokalibo.com${T.qr_path || '/'}?cadeau=${encodeURIComponent(g.code)}`
+  let qr = ''
+  try { const QR = (await import('qrcode')).default; qr = qrSvg(QR, url) } catch { /* sans QR, le lien reste ecrit */ }
+  const xmas = isXmas()
+  const len = (g.message || '').length + (g.to || '').length + (g.from || '').length
+  const msgPt = len > 220 ? 9 : len > 140 ? 10.5 : 12
+  const flakes = xmas ? Array.from({ length: 26 }, (_, i) => `<span class="f" style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;font-size:${8 + (i * 7) % 12}pt;opacity:${0.25 + (i % 4) * 0.12}">❄</span>`).join('') : ''
+  const steps = (T.card_list || []).map((s) => `<li>${esc(s).replace(/(mokalibo\.com\S*CODE)/, (u) => `<span class="u">${u.replace('CODE', esc(g.code))}</span>`)}</li>`).join('')
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Mokalibo</title>
-<style>@page{size:A5 landscape;margin:0}body{margin:0;font-family:Nunito,Arial,sans-serif;color:#1A2A4F}
-.c{width:210mm;height:148mm;box-sizing:border-box;padding:12mm 14mm;background:linear-gradient(135deg,#FFF3C4,#FFD7A8 55%,#BFE3FF);position:relative;overflow:hidden}
-.logo{font-weight:900;font-size:34pt}.o{color:#FF6F00}.b{color:#1E88E5}h1{font-size:20pt;margin:3mm 0 5mm}
-.who{font-size:13pt;font-weight:800;margin:1mm 0}.msg{font-size:13pt;font-style:italic;margin:4mm 0;max-width:150mm}
-.code{display:inline-block;background:#fff;border:3px dashed #FF6F00;border-radius:12px;padding:4mm 7mm;font-size:22pt;font-weight:900;letter-spacing:2px;margin:3mm 0}
-.steps{font-size:10.5pt;font-weight:700;color:#37474F;margin-top:4mm}.g{position:absolute;right:12mm;top:10mm;font-size:70pt}.h{position:absolute;right:14mm;bottom:9mm;font-size:10pt;font-weight:800;color:#D81B60}</style></head>
-<body><div class="c"><div class="g">🌍</div><div class="logo"><span class="o">Moka</span><span class="b">libo</span></div>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>@page{size:A5 landscape;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+body{margin:0;font-family:Nunito,Arial,sans-serif;color:#1A2A4F}
+.c{width:210mm;height:148mm;padding:11mm 13mm;position:relative;overflow:hidden;display:flex;gap:9mm;
+background:${xmas ? 'linear-gradient(160deg,#FFF8EC 0%,#FFEFE6 60%,#EAF6EE 100%)' : 'linear-gradient(135deg,#FFF3C4,#FFD7A8 55%,#BFE3FF)'};
+${xmas ? 'border:5mm solid transparent;border-image:repeating-linear-gradient(45deg,#D32F2F 0 6mm,#fff 6mm 9mm,#2E9E5B 9mm 15mm,#fff 15mm 18mm) 30;' : ''}}
+.f{position:absolute;color:#90CAF9}
+.l{flex:1;position:relative;z-index:1;display:flex;flex-direction:column}
+.logo{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:30pt;line-height:1}.o{color:#FF6F00}.b{color:#1E88E5}
+.x{font-family:Fredoka,Nunito,sans-serif;font-weight:700;color:#D32F2F;font-size:15pt;margin-top:2mm}
+h1{font-family:Fredoka,Nunito,sans-serif;font-size:19pt;line-height:1.15;margin:2mm 0 3mm}
+.who{font-size:12pt;font-weight:900;margin:.6mm 0}.msg{font-size:${msgPt}pt;font-style:italic;overflow-wrap:anywhere;font-weight:700;margin:2.5mm 0;color:#37474F}
+ol{margin:auto 0 0;padding-left:6mm;font-size:10.5pt;font-weight:800;color:#37474F;line-height:1.5}
+.r{width:62mm;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.qr{background:#fff;border-radius:6mm;padding:3mm;box-shadow:0 2mm 6mm rgba(26,42,79,.15);width:52mm;height:52mm}.qr svg{width:100%;height:100%;display:block}
+.scan{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:14pt;margin:2.5mm 0 1mm;color:${xmas ? '#2E7D4F' : '#1565C0'}}
+.code{display:inline-block;background:#fff;border:2.5px dashed #FF6F00;border-radius:10px;padding:2mm 4mm;font-size:13pt;font-weight:900;letter-spacing:1.5px}
+.deco{font-size:30pt;line-height:1;margin-bottom:2mm}
+.u{white-space:nowrap}.h{margin-top:3mm;font-size:8.5pt;font-weight:800;color:#D81B60}.l>*{flex-shrink:0}</style></head>
+<body><div class="c">${flakes}
+<div class="l"><div class="logo"><span class="o">Moka</span><span class="b">libo</span></div>
+${xmas ? `<div class="x">🎄 ${esc(T.card_xmas)}</div>` : ''}
 <h1>🎁 ${esc(T.card_title)}</h1>${g.to ? `<div class="who">${esc(T.card_for)} : ${esc(g.to)}</div>` : ''}${g.from ? `<div class="who">${esc(T.card_from)} : ${esc(g.from)}</div>` : ''}
-${g.message ? `<div class="msg">« ${esc(g.message)} »</div>` : ''}<div class="code">${esc(g.code)}</div>
-<div class="steps">${esc(T.card_steps.replace('CODE', g.code))}</div><div class="h">💛 Apprendre le monde, protéger les enfants</div></div>
-<script>setTimeout(()=>print(),400)</script></body></html>`)
+${g.message ? `<div class="msg">« ${esc(g.message)} »</div>` : ''}<ol>${steps}</ol></div>
+<div class="r"><div class="deco">${xmas ? '🎅🌍⛄' : '🌍'}</div>${qr ? `<div class="qr">${qr}</div><div class="scan">📱 ${esc(T.card_scan)}</div>` : ''}<div class="code">${esc(g.code)}</div><div class="h">💛 ${esc(T.card_slogan || '')}</div></div></div>
+<script>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>print(),300))</script></body></html>`)
   w.document.close()
 }
 

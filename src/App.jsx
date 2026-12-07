@@ -17,6 +17,7 @@ import {
   saveChildDifficulty,
   saveChildDaily,
   saveChildGames,
+  saveChildSeasonal,
   saveChildGameDaily,
   readLegacyProgress,
   clearLegacyProgress,
@@ -38,6 +39,7 @@ import { track } from './track'
 import { signOut, verifyEmail } from './auth'
 import { isStandalone } from './pwaInstall'
 import { wantMusic } from './music'
+import { winterKey } from './season'
 // Ecrans de l'app charges a la demande (la page d'accueil s'affiche plus vite), prechargés apres la connexion
 // Apres une mise en ligne, un onglet reste ouvert sur l'ancienne version et ses fichiers n'existent plus :
 // on recharge la page une fois (au lieu d'afficher une erreur) pour recuperer la nouvelle version.
@@ -138,6 +140,7 @@ export default function App() {
     try { localStorage.setItem(resumeKey(), JSON.stringify({ code: countryCode, chapterId: chapter.id, difficulty, step: stepName, idx, at: Date.now() })) } catch {}
   }
   const [newStamp, setNewStamp] = useState(null)
+  const [winterStamp, setWinterStamp] = useState(null) // tampon d hiver gagne (ex. winter2026)
   // Temps d'écran du jour (limite réglée par les parents)
   const [screenSecs, setScreenSecs] = useState(0)
   const [extraMin, setExtraMin] = useState(0)
@@ -536,6 +539,13 @@ export default function App() {
       const before = countryState(progress, countryCode).stamp
       const after = countryState({ ...progress, done: { ...progress.done, [doneKey(chapter.id, difficulty)]: true } }, countryCode).stamp
       if (after && !before) setTimeout(() => setNewStamp(countryCode), 900)
+      // Tampon d'hiver (1er dec -> 6 janv) : une fois par saison, comptes parents uniquement
+      const wk = winterKey()
+      if (wk && user && activeChild && !activeChild.seasonal?.[wk]) {
+        const seasonal = { ...(activeChild.seasonal || {}), [wk]: true }
+        patchChild({ seasonal }, () => saveChildSeasonal(user.uid, activeChild.id, seasonal))
+        setTimeout(() => setWinterStamp(wk), 900)
+      }
       addXP(xp, chapter.id)
       try { localStorage.removeItem(resumeKey()) } catch {}
       if (isGuest) setTimeout(() => setGuestWall('done'), 2600)
@@ -568,6 +578,7 @@ export default function App() {
     if (paywallOpen) { setPaywallOpen(false); return true }
     if (limitOpen) { setLimitOpen(false); if (screen === 'chapter' || screen === 'result') setScreen('country'); return true }
     if (newStamp) { setNewStamp(null); return true }
+    if (winterStamp) { setWinterStamp(null); return true }
     if (adminOpen) { setAdminOpen(false); return true }
     if (statsOpen) { setStatsOpen(false); return true }
     if (devicesOpen) { setDevicesOpen(false); return true }
@@ -581,7 +592,7 @@ export default function App() {
     if (screen !== 'home') { setScreen('home'); return true }
     return false
   }
-  const canBack = !!(levelPickerOpen || paywallOpen || limitOpen || newStamp || adminOpen || statsOpen || devicesOpen
+  const canBack = !!(levelPickerOpen || paywallOpen || limitOpen || newStamp || winterStamp || adminOpen || statsOpen || devicesOpen
     || (!user && !isGuest && authMode && !isStandalone()) || (activeChild && screen !== 'home'))
   const backRef = useRef(appBack)
   backRef.current = appBack
@@ -703,6 +714,7 @@ export default function App() {
           {t(lang, toast)}
         </div>
       )}
+      {!newStamp && winterStamp && <StampToast winter={winterStamp} lang={lang} onClose={() => setWinterStamp(null)} onPassport={() => { setWinterStamp(null); setScreen('passport') }} />}
       {newStamp && <StampToast code={newStamp} lang={lang} onClose={() => setNewStamp(null)} onPassport={() => { setNewStamp(null); setScreen('passport') }} />}
       {screen === 'home'    && <HomeScreen {...shared} />}
       {screen === 'passport' && <PassportScreen {...shared} />}

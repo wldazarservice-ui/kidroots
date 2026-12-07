@@ -8,6 +8,8 @@ import SpeakButton from './SpeakButton'
 import { TText } from '../useTranslated'
 import { PLANS, DAILY_FREE_CHAPTERS, todayIds, FREE_CHAPTERS_TOTAL, freeIds } from '../premium'
 import LegalFooter from './LegalFooter'
+import Snow from './Snow'
+import { isXmas } from '../season'
 import StoryBanners from './StoryBanners'
 import { LEVELS, isDone } from '../levels'
 import { passportStats } from '../explore'
@@ -26,10 +28,13 @@ export default function HomeScreen({ lang, changeLang, progress, nav, activeChil
 
   return (
     <div className="home-sky screen-wide" style={{ minHeight: '100vh', fontFamily: 'Nunito, sans-serif', position: 'relative', overflow: 'hidden' }}>
+      <Snow />
       {/* Decor */}
       <div aria-hidden style={{ position: 'absolute', top: 70, left: -10, fontSize: 54, opacity: 0.9 }} className="drift home-cloud">☁️</div>
       <div aria-hidden style={{ position: 'absolute', top: 190, right: -14, fontSize: 44, opacity: 0.8, animationDelay: '-4s' }} className="drift home-cloud">☁️</div>
-      <div aria-hidden style={{ position: 'absolute', top: 96, right: 26, fontSize: 40 }} className="spin-slow">☀️</div>
+      {isXmas()
+        ? <div aria-hidden style={{ position: 'absolute', top: 92, right: 22, fontSize: 44 }} className="float">⛄</div>
+        : <div aria-hidden style={{ position: 'absolute', top: 96, right: 26, fontSize: 40 }} className="spin-slow">☀️</div>}
 
       {/* Barre du haut */}
       <div style={{ padding: '14px 16px 0', display: 'flex', alignItems: 'center', gap: 8, position: 'relative', zIndex: 5 }}>
@@ -39,7 +44,7 @@ export default function HomeScreen({ lang, changeLang, progress, nav, activeChil
             {activeChild.avatar || '👦'}
           </button>
         )}
-        <div className="fr-logo" style={{ fontFamily: 'Fredoka, Nunito, sans-serif', fontWeight: 700, fontSize: 24, lineHeight: 1, marginLeft: 4 }}><span style={{ color: '#FF6F00' }}>Moka</span><span style={{ color: '#1E88E5' }}>libo</span></div>
+        <div className="fr-logo" style={{ fontFamily: 'Fredoka, Nunito, sans-serif', fontWeight: 700, fontSize: 24, lineHeight: 1, marginLeft: 4 }}><span className="xmas-hat" style={{ color: '#FF6F00' }}>Moka</span><span style={{ color: '#1E88E5' }}>libo</span></div>
         <div style={{ flex: 1 }} />
         <NotificationCenter lang={lang} onCountry={nav.goCountry} />
         <MusicButton label={t(lang, 'music')} />

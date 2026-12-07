@@ -109,6 +109,11 @@ export async function saveChildGameDaily(uid, childId, gameDaily) {
   await updateDoc(doc(db, 'users', uid, 'children', childId), { gameDaily })
 }
 
+// Tampons saisonniers du passeport : { winter2026: true }
+export async function saveChildSeasonal(uid, childId, seasonal) {
+  await updateDoc(doc(db, 'users', uid, 'children', childId), { seasonal })
+}
+
 export async function saveChildGames(uid, childId, games) {
   await updateDoc(doc(db, 'users', uid, 'children', childId), { games })
 }

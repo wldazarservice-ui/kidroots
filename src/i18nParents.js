@@ -169,6 +169,7 @@ const D = {
   "L'espace de paiement n'a pas pu s'ouvrir. Réessaie, ou écris-nous via « Aide et contact ».": { en: "The payment area couldn't open. Try again, or write to us via « Help and contact ».", de: 'Der Zahlungsbereich konnte nicht geöffnet werden. Versuch es erneut oder schreib uns über « Hilfe und Kontakt ».', pt: 'A área de pagamento não abriu. Tenta de novo, ou escreve-nos em « Ajuda e contacto ».', ar: 'تعذّر فتح مساحة الدفع. أعد المحاولة أو راسلنا عبر « المساعدة والتواصل ».' },
   'Paiement sécurisé par Stripe. Résiliation aussi possible sans connexion :': { en: 'Secure payment by Stripe. You can also cancel without signing in:', de: 'Sichere Zahlung über Stripe. Kündigung auch ohne Anmeldung möglich:', pt: 'Pagamento seguro pela Stripe. Também podes cancelar sem iniciar sessão:', ar: 'دفع آمن عبر Stripe. يمكنك أيضًا الإلغاء دون تسجيل الدخول:' },
   'une question ?': { en: 'a question?', de: 'eine Frage?', pt: 'uma pergunta?', ar: 'سؤال؟' },
+  'Idée cadeau de Noël : offre 1 an de Mokalibo à une autre famille': { en: 'Christmas gift idea: give 1 year of Mokalibo to another family', de: 'Weihnachtsgeschenk-Idee: Schenke einer anderen Familie 1 Jahr Mokalibo', pt: 'Ideia de presente de Natal: oferece 1 ano de Mokalibo a outra família', ar: 'فكرة هدية لعيد الميلاد: أهدِ سنة من Mokalibo لعائلة أخرى' },
 }
 
 const LOCALE = { fr: 'fr-FR', en: 'en-GB', de: 'de-DE', pt: 'pt-PT', ar: 'ar', bm: 'fr-FR' }
