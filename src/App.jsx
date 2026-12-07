@@ -40,6 +40,8 @@ import { signOut, verifyEmail } from './auth'
 import { isStandalone } from './pwaInstall'
 import { wantMusic } from './music'
 import { winterKey } from './season'
+import { checkTreasure } from './treasure'
+import { TreasureWin } from './components/Treasure'
 // Ecrans de l'app charges a la demande (la page d'accueil s'affiche plus vite), prechargés apres la connexion
 // Apres une mise en ligne, un onglet reste ouvert sur l'ancienne version et ses fichiers n'existent plus :
 // on recharge la page une fois (au lieu d'afficher une erreur) pour recuperer la nouvelle version.
@@ -140,6 +142,7 @@ export default function App() {
     try { localStorage.setItem(resumeKey(), JSON.stringify({ code: countryCode, chapterId: chapter.id, difficulty, step: stepName, idx, at: Date.now() })) } catch {}
   }
   const [newStamp, setNewStamp] = useState(null)
+  const [treasureWin, setTreasureWin] = useState(false) // chasse au tresor de Noel gagnee
   const [winterStamp, setWinterStamp] = useState(null) // tampon d hiver gagne (ex. winter2026)
   // Temps d'écran du jour (limite réglée par les parents)
   const [screenSecs, setScreenSecs] = useState(0)
@@ -519,6 +522,8 @@ export default function App() {
     goRegions: (key) => { if (typeof key === 'string') setRegionKey(key); setScreen('regions') },
     goCountry: (code) => {
       if (code !== countryCode || screen !== 'country') trackCountryVisit(user?.uid, activeChild?.id, code)
+      // Chasse au tresor : le serveur dit si le tresor du jour se cache dans ce pays
+      if (user && COUNTRIES[code]) checkTreasure(user, code, COUNTRIES[code].region, lang).then((r) => { if (r?.win) setTreasureWin(true) }).catch(() => {})
       if (['home', 'regions', 'map', 'passport', 'games'].includes(screen)) setCountryFrom(screen)
       setCountryCode(code); if (COUNTRIES[code]) setRegionKey(COUNTRIES[code].region); setScreen('country')
       // Dernier pays ouvert par cet enfant : l'accueil propose de continuer son histoire
@@ -714,6 +719,7 @@ export default function App() {
           {t(lang, toast)}
         </div>
       )}
+      {treasureWin && <TreasureWin lang={lang} onClose={() => { setTreasureWin(false); window.location.reload() }} />}
       {!newStamp && winterStamp && <StampToast winter={winterStamp} lang={lang} onClose={() => setWinterStamp(null)} onPassport={() => { setWinterStamp(null); setScreen('passport') }} />}
       {newStamp && <StampToast code={newStamp} lang={lang} onClose={() => setNewStamp(null)} onPassport={() => { setNewStamp(null); setScreen('passport') }} />}
       {screen === 'home'    && <HomeScreen {...shared} />}

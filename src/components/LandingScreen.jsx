@@ -8,6 +8,7 @@ import LegalFooter from './LegalFooter'
 import SchoolsPage from './SchoolsPage'
 import { openGift, pendingGift } from './Gift'
 import Snow from './Snow'
+import { useTreasure, treasureTxt } from '../treasure'
 import { isXmas } from '../season'
 
 // Page « À venir » : ce qui marche aujourd'hui et ce sur quoi on travaille, dit en toute transparence
@@ -620,6 +621,7 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
   const N = String(Object.keys(COUNTRIES).length)
   const T = useMemo(() => JSON.parse(JSON.stringify(TXT[lang] || (lang === 'bm' ? TXT.fr : TXT.en)).replaceAll('{n}', N)), [lang, N])
   const [openFaq, setOpenFaq] = useState(0)
+  const hunt = useTreasure(lang)
   const [page, setPage] = useState(pageFromHash)
   const [menuOpen, setMenuOpen] = useState(false)
   const [region, setRegion] = useState('africa')
@@ -695,9 +697,11 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
         </button>
       )}
       {isXmas() && !pendingGift() && !referralCode() && !fromSocial() && page !== 'offrir' && (
-        <button className="xmas-banner" onClick={() => go('offrir')}>
-          🎄 {(XMAS_BANNER[lang] || XMAS_BANNER.en)} →
-        </button>
+        hunt?.active && !hunt.found
+          ? <button className="xmas-banner" onClick={() => { track('cta_click'); onSignup() }}>🎁 {treasureTxt(lang).banner} →</button>
+          : <button className="xmas-banner" onClick={() => go('offrir')}>
+              🎄 {(XMAS_BANNER[lang] || XMAS_BANNER.en)} →
+            </button>
       )}
       {page === 'home' && <Snow count={14} />}
       {!referralCode() && !pendingGift() && fromSocial() && (

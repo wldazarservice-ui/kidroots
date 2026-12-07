@@ -76,6 +76,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   const sameOrigin = url.origin === self.location.origin
+  if (sameOrigin && url.pathname.startsWith('/api/')) return // donnees du serveur : jamais en cache (ex. indices du jour)
 
   if (request.mode === 'navigate' && sameOrigin) {
     event.respondWith(networkFirst(request))

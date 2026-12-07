@@ -9,6 +9,7 @@ import { TText } from '../useTranslated'
 import { PLANS, DAILY_FREE_CHAPTERS, todayIds, FREE_CHAPTERS_TOTAL, freeIds } from '../premium'
 import LegalFooter from './LegalFooter'
 import Snow from './Snow'
+import { TreasureCard } from './Treasure'
 import { isXmas } from '../season'
 import StoryBanners from './StoryBanners'
 import { LEVELS, isDone } from '../levels'
@@ -17,7 +18,7 @@ import { countryName } from '../names'
 
 const INK = '#1A2A4F'
 
-export default function HomeScreen({ lang, changeLang, progress, nav, activeChild, difficulty, premium }) {
+export default function HomeScreen({ lang, changeLang, progress, nav, activeChild, difficulty, premium, guest }) {
     const xpInLevel = progress.xp % 300
   const firstName = (activeChild?.name || '').split(' ')[0]
   const usedToday = Math.min(DAILY_FREE_CHAPTERS, todayIds(activeChild).length)
@@ -72,6 +73,7 @@ export default function HomeScreen({ lang, changeLang, progress, nav, activeChil
                 <span style={{ background: LEVELS[difficulty]?.color || '#1E88E5', color: 'white', borderRadius: 999, padding: '3px 10px', fontSize: 12 }}>{t(lang, 'lvl_change')}</span>
               </button>
             </div>
+            <TreasureCard lang={lang} guest={guest} nav={nav} />
             <Destination lang={lang} nav={nav} progress={progress} difficulty={difficulty} childId={activeChild?.id} />
           </div>
 
