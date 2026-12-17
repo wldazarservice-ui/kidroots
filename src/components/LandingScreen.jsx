@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { COUNTRIES, REGIONS } from '../data/countries'
-import { PLANS, DAILY_FREE_CHAPTERS } from '../premium'
+import { PLANS, DAILY_FREE_CHAPTERS, giftPromo, withGiftPrice, GIFT_PRICE, GIFT_PRICE_FULL } from '../premium'
 import { track } from '../track'
 import { defaultLevelForAge } from '../levels'
 import LangPicker from './LangPicker'
@@ -553,6 +553,10 @@ function PhoneMockup({ T, lang }) {
 
 // Menu de la page de presentation : une page par sujet (adresse #pricing etc., le bouton retour marche)
 // Bandeau de Noel (15/11 -> 6/1) : mene a la page « Offrir »
+const GIFT_PROMO_TXT = {
+  fr: 'Prix de Noël jusqu’au 24 décembre', en: 'Christmas price until 24 December', de: 'Weihnachtspreis bis 24. Dezember',
+  pt: 'Preço de Natal até 24 de dezembro', ar: 'سعر عيد الميلاد حتى 24 ديسمبر', bm: 'Prix de Noël jusqu’au 24 décembre',
+}
 const XMAS_BANNER = {
   fr: 'Idée cadeau de Noël : offrez 1 an de Mokalibo · 14,99 €',
   en: 'Christmas gift idea: give 1 year of Mokalibo · €14.99',
@@ -645,7 +649,8 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
   const h2 = { fontFamily: FONT_TITLE, fontSize: 32, fontWeight: 700, color: INK, textAlign: 'center', margin: '0 0 22px', lineHeight: 1.15 }
 
   const NV = NAV[lang] || (lang === 'bm' ? NAV.fr : NAV.en)
-  const GT = GIFT_TXT[lang] || (lang === 'bm' ? GIFT_TXT.fr : GIFT_TXT.en)
+  const GT0 = GIFT_TXT[lang] || (lang === 'bm' ? GIFT_TXT.fr : GIFT_TXT.en)
+  const GT = giftPromo() ? { ...GT0, points: GT0.points.map(withGiftPrice), cta: withGiftPrice(GT0.cta) } : GT0
   const go = (p) => {
     setMenuOpen(false)
     if (p === page) return
@@ -700,7 +705,7 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
         hunt?.active && !hunt.found
           ? <button className="xmas-banner" onClick={() => { track('cta_click'); onSignup() }}>🎁 {treasureTxt(lang).banner} →</button>
           : <button className="xmas-banner" onClick={() => go('offrir')}>
-              🎄 {(XMAS_BANNER[lang] || XMAS_BANNER.en)} →
+              🎄 {withGiftPrice(XMAS_BANNER[lang] || XMAS_BANNER.en)}{giftPromo() && ' 🔥'} →
             </button>
       )}
       {page === 'home' && <Snow count={14} />}
@@ -892,6 +897,11 @@ export default function LandingScreen({ lang, changeLang, guest, onStartGuest, o
           <div className="float" style={{ fontSize: 80 }}>🎁</div>
           <h2 className="reveal" style={h2}>{GT.title}</h2>
           <p style={{ fontSize: 18, fontWeight: 700, color: '#455A64', lineHeight: 1.6, maxWidth: 600, margin: '0 auto 20px' }}>{GT.sub}</p>
+          {giftPromo() && (
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'center', background: 'linear-gradient(90deg,#C62828,#2E7D32)', color: 'white', borderRadius: 999, padding: '10px 20px', fontWeight: 900, fontSize: 17, margin: '0 auto 18px', boxShadow: '0 6px 16px rgba(198,40,40,0.25)' }}>
+              🎄 {GIFT_PROMO_TXT[lang] || GIFT_PROMO_TXT.en} : <s style={{ opacity: 0.75 }}>{GIFT_PRICE_FULL}</s> <span style={{ background: '#FFD600', color: '#1A2A4F', borderRadius: 999, padding: '2px 12px' }}>{GIFT_PRICE}</span>
+            </div>
+          )}
           <div style={{ display: 'grid', gap: 10, maxWidth: 520, margin: '0 auto 24px', textAlign: 'left' }}>
             {GT.points.map((p) => <div key={p} style={{ background: 'white', borderRadius: 18, padding: '12px 16px', fontSize: 16, fontWeight: 800, boxShadow: '0 4px 14px rgba(26,42,79,0.06)' }}>{p}</div>)}
           </div>

@@ -101,7 +101,13 @@ export const OWNER_EMAILS = ['wld.azarservice@gmail.com']
 export const isOwnerEmail = (email) => !!email && OWNER_EMAILS.includes(email.toLowerCase())
 
 // ── Cartes cadeaux ─────────────────────────────────────────────
-export const GIFT_PRICE = '14,99 €'
+export const GIFT_PRICE_FULL = '14,99 €'
+// Prix de Noel 2026 (le serveur applique le meme prix : netlify/lib/shared.mjs GIFT_PROMO)
+export const GIFT_PROMO_END = Date.parse('2026-12-25T00:00:00+01:00')
+export const giftPromo = () => Date.now() < GIFT_PROMO_END
+export const GIFT_PRICE = giftPromo() ? '9,99 €' : GIFT_PRICE_FULL
+// Remplace le prix de la carte cadeau dans un texte (fr/de/pt/ar « 14,99 € », en « €14.99 »)
+export const withGiftPrice = (s) => !giftPromo() ? s : String(s).replace(/14,99 €/g, '9,99 €').replace(/€14\.99/g, '€9.99')
 async function post(path, body, user) {
   const headers = { 'content-type': 'application/json' }
   if (user) headers.authorization = `Bearer ${await user.getIdToken()}`

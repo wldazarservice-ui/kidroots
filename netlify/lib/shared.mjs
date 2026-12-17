@@ -184,6 +184,9 @@ export const ownerEmails = () => (process.env.OWNER_EMAILS || 'wld.azarservice@g
 
 // ── Cartes cadeaux « Offrir Mokalibo » (1 an de Formule Famille) ─────────────
 export const GIFT = { cents: 1499, months: 12, label: 'Mokalibo — Carte cadeau 1 an (Formule Famille)' }
+// Prix de Noel 2026 : 9,99 € jusqu'au 24/12 23:59 (heure de Berlin), puis retour automatique a 14,99 €
+export const GIFT_PROMO = { cents: 999, end: Date.parse('2026-12-25T00:00:00+01:00'), label: 'Mokalibo — Carte cadeau 1 an (Formule Famille) · Prix de Noël' }
+export const giftPrice = (now = Date.now()) => now < GIFT_PROMO.end ? { cents: GIFT_PROMO.cents, label: GIFT_PROMO.label } : { cents: GIFT.cents, label: GIFT.label }
 export const giftActive = (d = {}) => {
   const u = d.giftUntil?.toDate ? d.giftUntil.toDate() : d.giftUntil ? new Date(d.giftUntil) : null
   return !!u && u > new Date()
